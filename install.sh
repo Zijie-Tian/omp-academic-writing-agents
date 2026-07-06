@@ -114,6 +114,9 @@ if [ "$FORCE" -eq 1 ]; then printf 'Overwrite: enabled\n'; fi
 copy_tree commands
 copy_tree skills
 copy_tree agents
+if [ -f "$PAYLOAD_DIR/WATCHDOG.yml" ]; then
+  copy_file "$PAYLOAD_DIR/WATCHDOG.yml" "$TARGET_ROOT/WATCHDOG.yml"
+fi
 
 if [ "$DRY_RUN" -eq 1 ]; then
   printf 'Dry run complete. No files were written.\n'
